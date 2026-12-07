@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitCity by Abhishek | Gym in Jaipur, Jaipur Nagar Nigam Area</title>
+<script>
+/* ==========================================================================
+   SITE CONFIG: this is the ONLY block you need to edit for a new client.
+   Colors, fonts, contact info, hours, and every piece of copy live here.
+   All photos are in ONE place: the `images` block below. Swap any entry for
+   the client's own file path (e.g. "img/coach-1.jpg") or any full URL.
+   ========================================================================== */
+/* Unsplash helper: pass a photo id from the unsplash.com photo URL (the part after /photos/).
+   land() = landscape crop, port() = portrait crop. Or skip these and paste full URLs / local paths. */
+const UN = (id, w, h) => `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=entropy&w=${w}&h=${h}&q=80`;
+const land = id => UN(id, 900, 650), port = id => UN(id, 700, 900);
+
+const SITE = {"brand": {"name": "FitCity by Abhishek", "short": "FitCity by", "slug": "fitcity-by-abhishek-jaipur-jaipur-nagar-nigam-area", "city": "Jaipur, Jaipur Nagar Nigam Area", "metaTitle": "FitCity by Abhishek | Gym in Jaipur, Jaipur Nagar Nigam Area", "metaDescription": "FitCity by Abhishek is a gym in Jaipur, Jaipur Nagar Nigam Area. See opening hours, read Google reviews, find us on the map and call to book a visit.", "footerBlurb": "FitCity by Abhishek. Strength and fitness training in Jaipur, Jaipur Nagar Nigam Area.", "year": 2026}, "colors": {"accent": "#ffc400", "onAccent": "#0e100e", "bg": "#121412", "panel": "#1f231f", "line": "#3a3f3a", "text": "#f3f4ef", "muted": "#a3a79f", "paper": "#edede6", "ink": "#0e100e", "inkSoft": "#5a5e56", "card": "#fafaf6", "lineLight": "#d6d7ce"}, "fonts": {"display": {"name": "Big Shoulders Display", "weights": "800;900", "fallback": "Impact,sans-serif"}, "body": {"name": "Geist", "weights": "400;500;600", "fallback": "system-ui,sans-serif"}, "mono": {"name": "Geist Mono", "weights": "500", "fallback": "ui-monospace,monospace"}}, "grayscaleImages": true, "sections": {"proof": true, "disciplines": true, "method": true, "space": true, "schedule": true, "membership": true, "passes": true, "reviews": true, "coaches": true, "results": true, "firstVisit": true, "offer": true, "faq": true, "location": true, "ticker": true, "mobileBar": true}, "images": {"hero": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&crop=entropy&w=700&h=900&q=80", "method": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "disciplines": ["https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80"], "space": ["https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80"], "coaches": ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=entropy&w=700&h=900&q=80", "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=entropy&w=700&h=900&q=80", "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=entropy&w=700&h=900&q=80", "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=entropy&w=700&h=900&q=80"], "results": ["https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1530822847156-5df684ec5ee1?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80"], "firstVisit": ["https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80", "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&crop=entropy&w=900&h=650&q=80"]}, "contact": {"phone": "+91 98998 32424", "email": "fitcitybyabhishek@gmail.com", "addressLine1": "D, 29, Subhash Marg", "addressLine2": "Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302001", "hours": ["Mon to Fri 7 to 11 AM, 4 to 9 PM", "Sat 7 to 11 AM, 4 to 8 PM", "Sun Closed"], "formEndpoint": "", "whatsapp": "919899832424", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=FitCity%20by%20Abhishek&query_place_id=ChIJcztF77i1bTkRGVb-ynnV0yw", "privacy": "", "socials": []}, "hero": {"words": ["Get", "Stronger"], "eyebrow": "FitCity by Abhishek", "headline": "Train with purpose in Jaipur, Jaipur Nagar Nigam Area.", "text": "Strength training, cardio and a plan built around your goals. Visit the gym, meet the trainers and see if it is right for you.", "cta1": "Book a visit", "cta1Href": "#book", "cta2": "What we offer", "cta2Href": "#disciplines"}, "nav": {"bookLabel": "Book a visit", "callLabel": "Call", "whatsappLabel": "Message on WhatsApp"}, "proof": {"items": [["4.9★", "Google rating"], ["88", "Google reviews"], ["6", "Days open each week"]]}, "reviews": {"label": "Reviews", "title": "Loved by Jaipur, Jaipur Nagar Nigam Area", "rating": "4.9", "count": "88", "source": "Google reviews", "link": "https://search.google.com/local/reviews?placeid=ChIJcztF77i1bTkRGVb-ynnV0yw&q=gym&authuser=0&hl=en&gl=IN", "linkLabel": "Read all reviews", "items": [["Walked in nervous, walked out with a plan. Nobody here makes you feel behind.", "Ananya S.", "Beginner, 8 months"], ["The best coaching I have had in years of training. They actually watch your form.", "Rahul K.", "Strength member"], ["Yoga and stretching after a hard session is worth the membership on its own.", "Pooja M.", "Annual member"], ["Batches are small, so I get real feedback every time. I have not skipped a week since joining.", "Vikram R.", "Boxing regular"], ["Came back from a knee injury and the trainers built a plan around it. Stronger than before.", "Meera L.", "Quarterly member"], ["Clean, well run and never overcrowded. Finally a gym I look forward to going to.", "Imran B.", "Member since 2024"]]}, "offer": {"label": "Join us", "title": "Ready to start?", "text": "Batches are kept small so you get proper attention. Message us and a trainer will help plan your first visit.", "spots": "", "perks": ["Beginners welcome", "Trainer-led sessions", "Plans for every goal"], "cta": "Book my visit", "cta2": "Or call us"}, "location": {"label": "Find us", "title": "Easy to get to", "text": "Find us on the map, check opening hours and get directions in one tap.", "directions": "Get directions", "getting": [["Parking", "Two-wheeler and car parking available for members."], ["Getting here", "Easy to reach by auto, cab or bus. Tap directions for the quickest route."], ["Landmark", "Look for us on the main road. Call us if you get lost, we will guide you."]]}, "disciplines": {"label": "Programs", "title": "Six ways to get fitter", "text": "A range of ways to train. Mix them into a week that fits your goals, and the trainers will help keep your plan on track.", "items": [["Strength Training", "Free weights, machines and steady progressions to build real strength and muscle. Proper form, tracked numbers, steady gains.", "60 min", "All levels"], ["Cardio and HIIT", "Treadmills, cycles and high-intensity intervals that build stamina, burn fat and keep your heart healthy.", "45 min", "All levels"], ["Boxing", "Pad work, bag rounds and footwork that build power, speed and focus. No sparring required.", "50 min", "All levels"], ["Functional Training", "Full-body circuits with kettlebells, ropes and bodyweight moves for everyday strength and fitness.", "45 min", "Intermediate"], ["Yoga and Mobility", "Guided stretching and yoga flows that improve flexibility, posture and recovery between hard days.", "30 min", "All levels"], ["Zumba and Aerobics", "High-energy dance and aerobic sessions that make cardio fun and keep you coming back.", "45 min", "All levels"]]}, "method": {"label": "The method", "title": "Fitness is a system", "text": "Good training is not one hard session. It is a clear plan you can repeat: we understand where you are, build you up step by step and make recovery part of the work.", "stickerTitle": "Train with intent.", "stickerLabel": "Assess, build, recover", "steps": [["Assess", "Every member starts with a conversation about goals, fitness level and any injuries, so your plan is built on facts, not guesswork."], ["Build", "Trainers set a plan around your goal, whether it is fat loss, muscle gain or general fitness, and adjust it as you progress."], ["Recover", "Rest days, stretching and good sleep are part of the plan, so you show up fresh for the next session."]]}, "space": {"label": "The space", "title": "Built to train", "text": "Six zones under one roof, each designed for one job. Walk through the gym.", "items": [["Weights Floor", "5,000 sq ft", "Racks, benches, dumbbells and plate-loaded machines across one open floor, ready from 5:30 every morning."], ["Cardio Zone", "20 machines", "Treadmills, cross trainers, cycles and rowers, all facing the windows."], ["Functional Area", "Open turf", "Kettlebells, ropes, sleds and open turf for circuits and conditioning."], ["Steam Room", "Members only", "A clean steam room to relax and recover after a hard session."], ["Ladies' Section", "Dedicated zone", "A separate training area with its own equipment and trainers."], ["Yoga and Zumba Studio", "Quiet zone", "A bright, air-conditioned studio for yoga, stretching, Zumba and aerobics."]]}, "schedule": {"label": "Schedule", "title": "This week at FitCity by Abhishek", "text": "Every session is trainer led and kept small, so you always get eyes on your form. Pick a day to see what is on.", "week": {"Mon": [["06:00", "Strength Training", "Rohan Mehta", "Strength", "60 min"], ["07:30", "HIIT Circuit", "Priya Nair", "Cardio", "45 min"], ["18:30", "Boxing Basics", "Arjun Singh", "Boxing", "50 min"]], "Tue": [["06:00", "Functional Circuit", "Arjun Singh", "Functional", "45 min"], ["07:30", "Yoga Flow", "Neha Kapoor", "Yoga", "30 min"], ["18:30", "Strength Basics", "Rohan Mehta", "Strength", "60 min"]], "Wed": [["06:00", "HIIT Circuit", "Priya Nair", "Cardio", "45 min"], ["07:30", "Boxing Basics", "Arjun Singh", "Boxing", "50 min"], ["18:30", "Zumba Party", "Priya Nair", "Zumba", "45 min"]], "Thu": [["06:00", "Strength Training", "Rohan Mehta", "Strength", "60 min"], ["07:30", "Functional Circuit", "Arjun Singh", "Functional", "45 min"], ["18:30", "Boxing Basics", "Arjun Singh", "Boxing", "50 min"]], "Fri": [["06:00", "Yoga Flow", "Neha Kapoor", "Yoga", "30 min"], ["07:30", "HIIT Circuit", "Priya Nair", "Cardio", "45 min"], ["18:30", "Strength Training", "Rohan Mehta", "Strength", "60 min"]], "Sat": [["07:00", "Boxing Basics", "Arjun Singh", "Boxing", "50 min"], ["08:30", "Strength Training", "Rohan Mehta", "Strength", "60 min"], ["18:00", "Zumba Party", "Priya Nair", "Zumba", "45 min"]], "Sun": [["08:00", "Yoga Flow", "Neha Kapoor", "Yoga", "30 min"], ["09:00", "Stretch and Mobility", "Neha Kapoor", "Yoga", "30 min"]]}}, "membership": {"label": "Membership", "title": "Pick your pace", "text": "Simple plans to get started. Ask the team which one fits your goals and budget.", "note": "No hidden charges. Ask about freezing your membership when you travel.", "passesTitle": "Not ready to commit?", "passes": [["Day pass", "₹300", "One full gym session. No strings."], ["7 day pass", "₹699", "A full week to try every area of the gym."], ["Student offer", "From ₹1,200", "Discounted monthly rates with a valid student ID."]], "badge": "Most popular", "choosePrefix": "Choose", "plans": [{"name": "Monthly", "price": "₹1,800", "per": "/ month", "blurb": "Full access with no long-term commitment.", "features": ["Full gym access", "Strength and cardio floors", "Fitness assessment", "Locker access"]}, {"name": "Quarterly", "price": "₹4,500", "per": "/ 3 months", "popular": true, "blurb": "Enough time to build a real habit and see results.", "features": ["Everything in Monthly", "Group sessions included", "One diet guidance session", "7 day membership freeze"]}, {"name": "Annual", "price": "₹12,000", "per": "/ year", "blurb": "Best value for members who are in it for the long run.", "features": ["Everything in Quarterly", "Two personal training sessions", "Priority batch timing", "Lowest price per month"]}]}, "coaches": {"label": "Trainers", "title": "Trainers who still train", "text": "Every FitCity by Abhishek trainer is certified and still trains in the discipline they teach, so the advice you get is tested on the floor.", "items": [["Rohan Mehta", "Head Strength Coach", "Strength"], ["Priya Nair", "Cardio and Zumba Coach", "Cardio"], ["Arjun Singh", "Boxing and Functional Coach", "Boxing"], ["Neha Kapoor", "Yoga and Mobility Lead", "Yoga"]]}, "results": {"label": "Member results", "title": "Real people, real numbers", "items": [{"stat": "+25 kg", "statLabel": "Squat in six months", "quote": "I joined to lose weight and ended up loving strength training. Every month has a clear goal, and the numbers keep climbing.", "name": "Sneha Iyer", "since": "Member since 2024"}, {"stat": "-14 kg", "statLabel": "Body weight in eight months", "quote": "Boxing three times a week and a simple diet plan changed everything. I have never felt this fit at thirty five.", "name": "Karthik Reddy", "since": "Member since 2023"}, {"stat": "5 days", "statLabel": "Training per week, injury free", "quote": "Yoga and mobility on rest days keep me fresh. I can train hard all week without breaking down.", "name": "Aman Verma", "since": "Member since 2025"}]}, "firstVisit": {"label": "Your first visit", "title": "The hardest part is showing up", "text": "No experience needed and no test to pass. Here is what to expect when you walk in for your first visit.", "cta": "Book your first visit", "steps": [["Arrive as you are", "Comfortable clothes, sports shoes, a water bottle and a little curiosity. We will take care of the rest."], ["Meet your trainer", "Your first visit starts with a conversation about your goals and any injuries, not a test. We find your starting point together."], ["Try your first session", "Train at your level, with easier options for every move and a trainer watching your form."], ["Leave with a plan", "Walk out with a clear next step: the sessions that fit your week and a goal for your first month."]]}, "faq": {"label": "FAQ", "title": "Questions, answered", "text": "Still unsure if FitCity by Abhishek is right for you? Get in touch and we will talk it through.", "cta": "Get in touch", "items": [["Do I need experience to start?", "No. Beginners are welcome, and your first visit starts with a conversation about your goals, not a test."], ["How do I book a visit?", "Message us on WhatsApp or give us a call. A trainer will confirm timings and help you pick the right plan."], ["Are there separate timings for ladies?", "Yes. We have a dedicated ladies' section and women trainers, with morning and evening batches."], ["Can I freeze or pause my membership?", "Yes. Quarterly and Annual members can freeze their membership when they travel. Ask the team for current rules."], ["Do you offer personal training and diet guidance?", "Yes. Personal training sessions and diet guidance are available, and some are included in the Quarterly and Annual plans."], ["How can I pay?", "We accept UPI, debit and credit cards, and cash."]]}, "book": {"label": "Book a visit", "title": "Book your first visit", "text": "Tell us what you want to work on and a trainer will reply on WhatsApp to plan your visit.", "sideTitle": "Prefer to talk?", "sideText": "Call, message or drop by. A trainer is on the floor every day.", "hoursLabel": "Opening hours", "formTitle": "Book your visit", "formText": "Takes 30 seconds.", "submit": "Book my visit", "submitWa": "Send message on WhatsApp", "formTitleWa": "Message us on WhatsApp", "formTextWa": "Fill in your details and we will open WhatsApp with your message ready to send.", "consentWa": "This opens WhatsApp with your details filled in. Nothing is sent until you press send in WhatsApp.", "tryLabel": "I want to try", "timeLabel": "Best time for a call", "times": ["Morning", "Afternoon", "Evening", "Anytime"], "consent": "We only use your details to arrange your visit. No spam, ever.", "whatsappLabel": "Message us on WhatsApp", "options": ["Strength Training", "Cardio and HIIT", "Boxing", "Functional Training", "Yoga and Mobility", "Zumba and Aerobics", "Not sure yet"], "ok": "Thanks. A trainer will get back to you shortly.", "invalid": "Enter your name and a valid email.", "invalidWa": "Please enter your name.", "openingWa": "Opening WhatsApp...", "sending": "Sending...", "fail": "Something went wrong. Please call us or try again."}, "proofLabels": {"rating": "Google rating", "reviews": "Google reviews", "days": "Days open each week", "allday": "Open 24 hours", "hours": "Opening hours", "always": "Hours, open all day"}};
+
+/* ---- apply theme right away (no need to edit below this line) ---- */
+(function(){
+  const r = document.documentElement, f = SITE.fonts;
+  Object.entries(SITE.colors).forEach(([k,v]) => r.style.setProperty("--" + k.replace(/[A-Z]/g, m => "-" + m.toLowerCase()), v));
+  ["display","body","mono"].forEach(k => r.style.setProperty("--" + k, `"${f[k].name}",${f[k].fallback}`));
+  const fam = ["display","body","mono"].map(k => `family=${f[k].name.replace(/ /g,"+")}:wght@${f[k].weights}`).join("&");
+  document.head.insertAdjacentHTML("beforeend", `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam}&display=swap">`);
+  document.title = SITE.brand.metaTitle;
+  document.head.insertAdjacentHTML("beforeend", `<meta name="description" content="${SITE.brand.metaDescription}">`);
+  const c = SITE.contact, rv = SITE.reviews; /* local business rich results, built from the config */
+  document.head.insertAdjacentHTML("beforeend", `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "HealthClub", name: SITE.brand.name, description: SITE.brand.metaDescription, telephone: c.phone, ...(c.email ? { email: c.email } : {}), ...(c.addressLine1 ? { address: { "@type": "PostalAddress", streetAddress: c.addressLine1, addressLocality: c.addressLine2 } } : {}), ...((SITE.sections || {}).reviews !== false && parseInt(rv.count) ? { aggregateRating: { "@type": "AggregateRating", ratingValue: parseFloat(rv.rating), reviewCount: parseInt(rv.count) } } : {}) })}<\/script>`);
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body);padding-top:80px;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+section{padding:112px 0}
+.light{background:var(--paper);color:var(--ink)}
+.dark2{background:var(--panel)}
+h1,h2,h3{font-weight:600;line-height:1.2}
+h2{font:900 clamp(56px,9vw,112px)/.88 var(--display);text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+h3{font-size:22px;letter-spacing:-.01em}
+.label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.light .label{color:var(--ink-soft)}
+.lead{color:var(--muted);font-size:19px;max-width:440px}
+.light .lead{color:var(--ink-soft)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;margin-bottom:56px;flex-wrap:wrap}
+.head .label{display:block;margin-bottom:20px}
+.center{text-align:center;display:grid;gap:24px;justify-items:center;margin-bottom:56px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* images */
+.pic{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a2f2a,#171a17)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s,filter .8s}
+.gs .pic img{filter:grayscale(1)}
+.gs .pic:hover img,.gs .photo:hover img{filter:none}
+.pic:hover img{transform:scale(1.06)}
+.athlete .pic{height:100%}
+.photo .pic{position:absolute;inset:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 6px 6px 22px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:600 15px var(--body);border:1px solid transparent;cursor:pointer}
+.btn i{width:38px;height:38px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.btn.ghost{background:none;border-color:var(--line);color:var(--text)}
+.btn.ghost i{background:var(--line);color:var(--text)}
+.btn.dark{background:var(--bg);color:var(--text)}
+.btn.dark i{background:var(--accent);color:var(--on-accent)}
+.btn i{transition:transform .4s var(--ease)}
+.btn:hover i{transform:rotate(45deg)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
+.nav.solid,body.menu-open .nav{border-color:var(--line)}
+body.menu-open .nav{background:var(--bg)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo{white-space:nowrap;font:900 30px var(--display);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:flex-end;gap:5px}
+.logo::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-bottom:5px}
+.links{display:flex;align-items:center;gap:32px;font:500 15px var(--body)}
+.links a:not(.btn){color:var(--muted);transition:color .2s}
+.links a:not(.btn):hover,.links a.active{color:var(--text)}
+.burger{display:none;width:44px;height:44px;position:relative;background:none;border:0;color:var(--text);cursor:pointer}
+.burger i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;transition:transform .4s,top .4s}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+body.menu-open .burger i:first-child{top:21px;transform:rotate(45deg)}
+body.menu-open .burger i:last-child{top:21px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:40;background:var(--bg);padding:110px 24px 32px;height:100dvh;overflow-y:auto;display:none;flex-direction:column;gap:32px}
+body.menu-open .menu{display:flex}
+.menu nav{display:grid;gap:4px}
+.menu nav a{display:flex;align-items:baseline;gap:16px;font:900 clamp(40px,min(13vw,10vh),88px)/1.05 var(--display);text-transform:uppercase}
+.menu nav a span{font:500 12px var(--mono);color:var(--accent)}
+.menu-foot{display:grid;gap:16px;justify-items:start;color:var(--muted);margin-top:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* hero */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;bottom:120px;width:720px;height:720px;max-width:120vw;transform:translateX(-50%);background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%);pointer-events:none}
+.stage{position:relative;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end}
+.big{position:absolute;inset:0 0 auto;font:900 clamp(92px,19vw,230px)/.86 var(--display);text-transform:uppercase;opacity:.15;pointer-events:none}
+.big span{display:block}.big span:last-child{text-align:right}
+.athlete{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(660px,90%);height:600px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.hero-bar{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero-bar>div:first-child{max-width:380px;display:grid;gap:14px}
+.hero-bar h1{font-size:24px;letter-spacing:-.015em}
+.hero-bar p{color:var(--muted)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.ticker{margin-top:40px;border-top:1px solid var(--line);overflow:hidden;padding:28px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.track span{font:800 44px var(--display);text-transform:uppercase;display:flex;align-items:center;gap:32px;padding-right:32px}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* disciplines */
+.rows{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:32px;padding:32px 0;border-top:1px solid var(--line);transition:padding .5s,background .5s}
+.row:hover{padding-left:20px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+.row .n{width:40px;color:var(--accent)}
+.row h3{flex:1;font:800 44px/1 var(--display);text-transform:uppercase;transition:color .3s}
+.row:hover h3{color:var(--accent)}
+.row p{flex:1;max-width:360px;color:var(--muted)}
+.meta{width:120px;display:grid;gap:8px}
+.meta b{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.row .pic{width:220px;height:140px;border-radius:14px}
+
+/* method */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bento>*{border-radius:24px;overflow:hidden;min-height:480px}
+.photo{position:relative}
+.sticker{position:absolute;left:16px;bottom:16px;z-index:2;background:var(--accent);color:var(--on-accent);padding:16px 18px;border-radius:16px;display:grid;gap:6px}
+.sticker .label{color:var(--on-accent)}
+.step{padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.step big{font:900 72px/1 var(--display)}
+.step p{margin-top:12px;font-size:16px}
+.s-ink{background:var(--ink);color:var(--text)}.s-ink p{color:var(--muted)}
+.s-card{background:var(--card);color:var(--ink)}.s-card p{color:var(--ink-soft)}
+.s-acc{background:var(--accent);color:var(--on-accent)}
+
+/* space */
+.spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}
+.spaces .pic{height:380px;border-radius:20px;margin-bottom:18px;transition:border-radius .6s}
+.spaces article:hover .pic{border-radius:64px 20px 64px 20px}
+.spaces .t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.spaces .t em{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-style:normal;white-space:nowrap}
+.spaces p{color:var(--muted);font-size:16px}
+
+/* schedule */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:28px}
+.tabs button{flex:none;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:15px 18px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:.3s}
+.tabs button:hover{border-color:var(--accent);color:var(--text)}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.class{display:flex;align-items:center;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;animation:up .6s both}
+.class time{width:120px;font:800 44px var(--display);color:var(--accent)}
+.class>div{flex:1;min-width:200px}
+.class small{color:var(--muted);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{border:1px solid var(--line);border-radius:99px;padding:8px 12px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.plan{background:var(--card);border-radius:24px;padding:36px 32px 32px;display:flex;flex-direction:column;gap:28px;transition:transform .5s,box-shadow .5s}
+.plan:hover{transform:translateY(-10px);box-shadow:0 30px 60px -24px rgba(0,0,0,.4)}
+.plan.hot{background:var(--accent);color:var(--on-accent)}
+.plan.hot .label,.plan.hot p{color:var(--on-accent)!important}
+.plan header{display:flex;justify-content:space-between;align-items:center}
+.plan .price{font:900 72px/1 var(--display)}
+.plan ul{list-style:none;padding:28px 0 0;display:grid;gap:14px;border-top:1px solid var(--line-light);flex:1}
+.plan.hot ul{border-color:color-mix(in srgb,var(--on-accent) 20%,transparent)}
+.plan li::before{content:"\2713";margin-right:12px}
+.badge{background:var(--bg);color:var(--accent);border-radius:99px;padding:7px 12px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.note{text-align:center;margin-top:32px}
+
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.coaches .pic{height:365px;border-radius:20px;margin-bottom:18px}
+.coaches .tag{position:absolute;top:16px;left:16px;z-index:2;background:var(--bg)}
+.coaches article{transition:transform .5s}
+.coaches article:hover{transform:translateY(-8px)}
+
+/* results */
+.story{display:flex;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:16px;transition:border-color .4s,transform .5s}
+.story:hover{border-color:var(--accent);transform:translateY(-4px)}
+.story .pic{flex:0 0 220px;min-height:260px}
+.story.feat .pic{flex-basis:460px}
+.story>div:last-child{padding:40px;display:grid;gap:24px;align-content:start}
+.stat{font:900 72px/1 var(--display);color:var(--accent);text-transform:uppercase}
+.story:not(.feat) .stat{font-size:40px}
+.story blockquote{font-size:19px;line-height:1.5}
+.story.feat blockquote{font-size:28px;line-height:1.3;letter-spacing:-.02em}
+.story footer{border-top:1px solid var(--line);padding-top:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair .story{margin:0}
+
+/* first visit */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:48px}
+.steps .pic{height:220px;border-radius:18px;margin-bottom:24px}
+.steps .num{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:12px}
+.steps p{color:var(--muted);font-size:16px;margin-top:10px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:500px 1fr;gap:64px}
+details{border-bottom:1px solid var(--line-light)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:26px 0;font-weight:600;font-size:22px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:40px;height:40px;flex:none;border-radius:50%;background:var(--card);border:1px solid var(--line-light);display:grid;place-items:center;transition:transform .4s,background .3s}
+details.is-open summary::after{transform:rotate(135deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+details p{padding:0 64px 28px 0;color:var(--ink-soft);max-width:620px}
+
+/* book */
+.book{display:grid;grid-template-columns:380px 1fr;gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px 32px;display:grid;gap:28px;align-content:start}
+.chips{display:grid;gap:14px}
+.chip{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;transition:transform .4s}
+.chip:hover{transform:translateX(8px)}
+.chip i{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal}
+.hours{border-top:1px solid var(--line);padding-top:24px;display:grid;gap:6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+label{display:grid;gap:10px}
+input,select{height:52px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:0 16px;font:400 15px var(--body)}
+input:focus,select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+form .btn{grid-column:span 2;justify-self:start}
+.hp{position:absolute;left:-9999px}
+#sent{grid-column:span 2;color:var(--accent);min-height:1.5em}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:96px 0 32px}
+.foot{display:flex;justify-content:space-between;gap:80px;flex-wrap:wrap;margin-bottom:56px}
+.foot>div:first-child{max-width:320px;display:grid;gap:20px}
+.cols{display:flex;gap:64px;flex-wrap:wrap}
+.cols div{display:grid;gap:12px;align-content:start;min-width:160px}
+.cols a:hover{color:var(--accent)}
+.cols a,.cols p{color:var(--muted)}
+.mark{font:900 clamp(40px,calc(175vw/var(--len,5)),396px)/.8 var(--display);text-transform:uppercase;text-align:center;letter-spacing:-.01em;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:24px;color:var(--muted);font-size:13px}
+
+/* reveal on scroll */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rv-img img{clip-path:none;transform:none}.intro{display:none}.split .w>span,.mark span{transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:1199px){
+ .wrap{padding:0 32px}section{padding:96px 0}
+ .bento,.coaches,.steps,.spaces{grid-template-columns:repeat(2,1fr)}
+ .plans{grid-template-columns:1fr 1fr}.plans .hot{grid-column:span 2;order:-1}
+ .row{flex-wrap:wrap}.row .pic{display:none}
+ .faq,.book,.pair{grid-template-columns:1fr}
+}
+@media (max-width:1023px){.links{gap:20px;font-size:14px}}
+@media (max-width:809px){
+ body{padding-top:72px;font-size:16px}
+ .wrap{padding:0 20px}section{padding:72px 0}
+ .nav .wrap{height:72px}
+ .links{display:none}.burger{display:block}
+ .lead{font-size:17px;max-width:none}
+ h2{font-size:clamp(44px,15vw,64px)}
+ h3{font-size:20px}
+ .head{margin-bottom:36px;align-items:flex-start;gap:20px}
+ .center{margin-bottom:36px}
+ .hero{padding-top:28px}
+ .stage{min-height:0}
+ .big{position:relative;font-size:clamp(72px,24vw,120px)}
+ .athlete{position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:360px;height:320px;margin:-12px auto 20px}
+ .hero-bar{flex-direction:column;align-items:stretch;gap:24px}
+ .hero-bar>div:first-child{max-width:none}
+ .acts{display:grid}
+ .btn{min-height:50px;width:100%}
+ form .btn{grid-column:auto}
+ .track span{font-size:32px;gap:20px;padding-right:20px}
+ .row{gap:10px 16px;padding:24px 0}.row:hover{padding-left:0}
+ .row .n{width:auto}
+ .row h3{font-size:32px;flex:1 1 auto}
+ .row p{flex:1 1 100%;max-width:none;order:3}
+ .meta{width:auto;display:flex;gap:14px;order:2}
+ .bento,.plans,.steps,.spaces{grid-template-columns:1fr}
+ .bento>*{min-height:0;border-radius:20px}
+ .photo{min-height:320px}
+ .step{padding:24px;gap:28px}.step big{font-size:56px}
+ .spaces{gap:32px}.spaces .pic{height:260px}
+ .plans .hot{grid-column:auto}
+ .plan{padding:28px 22px}.plan .price{font-size:60px}
+ .plan:hover,.coaches article:hover,.story:hover{transform:none}
+ .tabs{margin:0 -20px 24px;padding:0 20px}
+ .class{gap:8px 16px;padding:22px 0}
+ .class time{min-width:92px;width:auto;font-size:34px}
+ .class>div{min-width:0;flex:1 1 140px}
+ .coaches{grid-template-columns:1fr 1fr;gap:24px 14px}
+ .coaches .pic{height:230px;margin-bottom:12px}
+ .coaches h3{font-size:17px}
+ .coaches .tag{top:10px;left:10px;padding:6px 9px}
+ .story,.story.feat{flex-direction:column}
+ .story .pic,.story.feat .pic{flex:none;height:220px;min-height:0}
+ .story>div:last-child{padding:22px 18px}
+ .stat,.story:not(.feat) .stat{font-size:48px}
+ .story blockquote,.story.feat blockquote{font-size:19px}
+ .steps{gap:36px}.steps .pic{height:200px}
+ summary{font-size:18px;padding:20px 0;gap:16px}
+ summary::after{width:36px;height:36px}
+ details p{padding-right:0}
+ .card{padding:24px 18px!important}
+ form{grid-template-columns:1fr}
+ input,select{font-size:16px}
+ #sent{grid-column:auto}
+ .cols{gap:36px 28px}.cols div{min-width:130px}
+ .foot{gap:40px;margin-bottom:32px}.foot>div:first-child{max-width:none}
+ footer.site{padding:64px 0 24px}
+ .legal{flex-direction:column}
+ .mark{font-size:clamp(40px,calc(160vw/var(--len,5)),160px)}
+}
+@media (max-width:400px){.coaches{grid-template-columns:1fr}.coaches .pic{height:300px}.class time{min-width:80px;font-size:30px}.plan .price{font-size:52px}}
+/* ===== MOTION AND HOVER EFFECTS ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+html.js-smooth{scroll-behavior:auto}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes rise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:0;transform:scale(1.1) translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.5;transform:translateX(-50%) scale(1.12)}}
+@keyframes pulse2{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 12%,transparent)}}
+
+.intro{position:fixed;inset:0;z-index:200;background:var(--accent);display:flex;justify-content:center;align-items:center;overflow:hidden;transition:transform 1s var(--ease) .8s}
+.intro b{font:900 clamp(40px,calc(170vw/var(--len,5)),240px)/1 var(--display);text-transform:uppercase;color:var(--on-accent);display:inline-block;animation:rise .9s var(--ease) calc(var(--i)*.07s) both}
+body.ready .intro{transform:translateY(-100%)}
+
+.logo::after{transition:transform .4s var(--ease)}.logo:hover::after{transform:scale(2.2)}
+.links a:not(.btn){position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.links a:not(.btn):hover::after,.links a.active::after{transform:scaleX(1)}
+
+.hero::before{animation:pulse 6s ease-in-out infinite}
+.big{overflow:hidden}
+.big span{animation:rise 1.3s var(--ease) both}.big span:last-child{animation-delay:.15s}
+.athlete .pic img{animation:zoomIn 1.6s var(--ease) .2s both}
+.hero-bar>div:first-child{animation:fadeUp 1s var(--ease) .6s both}
+.hero-bar .acts{animation:fadeUp 1s var(--ease) .8s both}
+body:not(.ready) .big span,body:not(.ready) .athlete .pic img,body:not(.ready) .hero-bar>div{animation-play-state:paused}
+.track{animation:none;will-change:transform}
+.track span{transition:color .3s}.track span:hover{color:var(--accent)}
+
+.rv{opacity:0;transition:none}
+.rv.in{animation:fadeUp .9s var(--ease) var(--d,0s) both}
+/* the wipe clips the <img>, not the .pic: a fully clipped element is never "visible" to the scroll observer, so it would never reveal */
+.rv-img img{clip-path:inset(0 0 100% 0);transform:scale(1.3);transition:clip-path 1.2s var(--ease) var(--d,0s),transform 1.8s var(--ease)}
+.rv-img.in img{clip-path:inset(0);transform:scale(1)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0;margin:-.06em 0}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease) calc(var(--i)*.08s)}
+.split.in .w>span{transform:none}
+.mark{padding-top:.04em}
+.mark span{display:inline-block;transform:translateY(100%);transition:transform 1.3s var(--ease) calc(var(--i)*.08s),color .3s}
+.mark.in span{transform:none}.mark.in span:hover{color:var(--accent);transition:color .2s}
+
+.plan,.step,.story{position:relative}
+.plan::after,.step::after,.story::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%)}
+.plan:hover::after,.step:hover::after,.story:hover::after{opacity:1}
+.step{transition:transform .6s var(--ease)}.step:hover{transform:translateY(-6px)}
+.badge{animation:pulse2 2.4s ease-in-out infinite}
+.sticker{transition:transform .6s var(--ease)}.photo:hover .sticker{transform:translateY(-8px) rotate(-2deg)}
+.coaches .tag{transition:background .3s,color .3s,border-color .3s}
+.coaches article:hover .tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.steps .num{transition:transform .7s var(--ease)}.steps>div:hover .num{transform:rotate(360deg) scale(1.15)}
+
+.row h3{transition:color .3s,transform .5s var(--ease)}.row:hover h3{transform:translateX(8px)}
+.row .pic{transition:transform .6s var(--ease)}.row:hover .pic{transform:rotate(-3deg) scale(1.06)}
+
+.tabs button:hover{transform:translateY(-3px)}.tabs button[aria-selected=true]:hover{color:var(--on-accent)}
+.class{transition:padding .5s var(--ease),background .4s}
+.class:hover{padding-left:16px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.class time{transition:transform .5s var(--ease)}.class:hover time{transform:scale(1.06);transform-origin:left}
+.tag{transition:background .3s,color .3s,border-color .3s}
+.class:hover .tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+summary{transition:color .3s}
+summary::after{transition:transform .5s var(--ease),background .3s,color .3s,border-color .3s}
+summary:hover::after{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+details.is-open summary::after{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+details p{overflow:hidden}
+
+.chip i{transition:transform .5s var(--ease),background .3s}.chip:hover i{background:var(--text);transform:rotate(-12deg) scale(1.1)}
+label .label{transition:color .3s}label:focus-within .label{color:var(--accent)}
+.cols a{transition:color .3s,transform .4s var(--ease)}.cols a:hover{transform:translateX(5px)}
+
+/* mobile menu: circular reveal, staggered links */
+.menu{display:flex;visibility:hidden;clip-path:circle(0 at calc(100% - 44px) 36px);transition:clip-path .9s var(--ease),visibility 0s .9s}
+body.menu-open .menu{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 36px);transition:clip-path .9s var(--ease),visibility 0s}
+.menu>*{flex-shrink:0}
+.menu nav a{opacity:0;transform:translateY(40px);transition:opacity .4s,transform .4s,color .3s}
+.menu nav a:hover{color:var(--accent)}
+body.menu-open .menu nav a{opacity:1;transform:none;transition:opacity .6s calc(.25s + var(--i)*.06s),transform .9s var(--ease) calc(.25s + var(--i)*.06s),color .3s}
+@media (min-width:810px){.menu{display:none}}
+@media (max-width:809px){.plan:hover,.step:hover,.story:hover,.coaches article:hover{transform:none}}
+/* ===== CONVERSION SECTIONS ===== */
+section.proof{padding:56px 0;border-bottom:1px solid var(--line)}
+.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.proofs>div{display:grid;gap:10px}
+.pv{font:900 clamp(48px,6vw,80px)/1 var(--display);color:var(--accent);text-transform:uppercase}
+.stars{color:var(--accent);letter-spacing:.15em;font-size:18px}
+.rsum{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.rsum b{font:900 56px/1 var(--display)}
+.rsum .btn{width:auto;margin-left:auto}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:20px;align-content:space-between;transition:border-color .4s,transform .5s var(--ease)}
+.rev:hover{border-color:var(--accent);transform:translateY(-4px)}
+.rev blockquote{font-size:18px;line-height:1.5}
+.passes{margin-top:64px}
+.pass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pass{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line-light);border-radius:20px;padding:24px;transition:border-color .3s,transform .5s var(--ease)}
+.pass:hover{border-color:var(--ink);transform:translateY(-4px)}
+.pass b{font:800 36px var(--display);white-space:nowrap}
+section.offer{background:var(--accent);color:var(--on-accent);padding:88px 0}
+.offer .wrap{display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap}
+.offer .label{color:var(--on-accent)}
+.offer p{max-width:540px;margin-top:20px;font-size:19px}
+.offer .btn.ghost{color:var(--on-accent);border-color:var(--on-accent)}
+.offer .btn.ghost i{background:var(--on-accent);color:var(--accent)}
+.perks{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:24px;list-style:none;padding:0;font-weight:600}
+.perks li::before{content:"\2713";margin-right:8px}
+.spots{display:flex;width:fit-content;align-items:center;gap:10px;background:var(--on-accent);color:var(--accent);border-radius:99px;padding:9px 14px;margin-bottom:24px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.spots::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse2 2.4s ease-in-out infinite}
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.way{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.map{border-radius:24px;overflow:hidden;min-height:420px;border:1px solid var(--line);background:var(--bg)}
+.map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.wide{grid-column:span 2}.consent{color:var(--muted);font-size:13px}
+.mbar{display:none}
+@media (max-width:1199px){.revs{grid-template-columns:1fr 1fr}.pass-grid,.loc{grid-template-columns:1fr}}
+@media (max-width:809px){
+ body{padding-bottom:72px}
+ .proofs{grid-template-columns:1fr 1fr;gap:32px 16px}
+ .revs{grid-template-columns:1fr}
+ .rsum .btn{margin-left:0}
+ .passes{margin-top:48px}.pass:hover,.rev:hover{transform:none}
+ section.offer{padding:64px 0}
+ .way{grid-template-columns:90px 1fr}.map,.map iframe{min-height:320px}
+ .wide{grid-column:auto}
+ .mbar{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transition:transform .5s var(--ease)}
+ .mbar .btn{font-size:14px;white-space:nowrap;gap:10px}
+ .mbar .btn.ghost{width:auto}
+ body.menu-open .mbar{transform:translateY(110%)}
+}
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true"></div>
+<noscript><style>.intro{display:none}.rv{opacity:1!important}.rv-img img{clip-path:none!important}.split .w>span,.mark span{transform:none!important}</style></noscript>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" data-brand></a>
+  <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <nav class="links" aria-label="Main" id="links"></nav>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true"><nav aria-label="Mobile" id="mlinks"></nav><div class="menu-foot" id="mfoot"></div></div>
+<main id="top">
+ <section class="hero"><div class="wrap"><div class="stage" id="hero"></div></div><div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div></section>
+ <section id="proof" class="proof"><div class="wrap" id="s-proof"></div></section>
+ <section id="disciplines" class="dark2"><div class="wrap" id="s-disciplines"></div></section>
+ <section id="method" class="light"><div class="wrap" id="s-method"></div></section>
+ <section id="space"><div class="wrap" id="s-space"></div></section>
+ <section id="schedule" class="dark2"><div class="wrap" id="s-schedule"></div></section>
+ <section id="membership" class="light"><div class="wrap" id="s-membership"></div></section>
+ <section id="reviews" class="dark2"><div class="wrap" id="s-reviews"></div></section>
+ <section id="coaches"><div class="wrap" id="s-coaches"></div></section>
+ <section id="results" class="dark2"><div class="wrap" id="s-results"></div></section>
+ <section id="first-visit"><div class="wrap" id="s-first"></div></section>
+ <section id="offer" class="offer"><div class="wrap" id="s-offer"></div></section>
+ <section id="faq" class="light"><div class="wrap faq" id="s-faq"></div></section>
+ <section id="location" class="dark2"><div class="wrap" id="s-location"></div></section>
+ <section id="book"><div class="wrap" id="s-book"></div></section>
+</main>
+<div class="mbar" id="mbar"></div>
+<footer class="site"><div class="wrap" id="footer"></div></footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), S = SITE, C = S.contact, B = S.brand, I = S.images;
+const on = k => (S.sections || {})[k] !== false; /* section toggle lookup */
+B.short = B.short || B.name; const chars = [...B.short].map(c => c === " " ? "&nbsp;" : c);
+const hrefOn = h => h[0] !== "#" || on(h.slice(1) === "first-visit" ? "firstVisit" : h.slice(1));
+/* Placeholder photo: an inline SVG, so it works offline and never depends on a server. Used when an image slot is "" or fails to load. */
+const svgPh = (w, h) => {
+  const k = Math.min(w, h) / 650, cx = w / 2, cy = h / 2, a = S.colors.accent;
+  const bar = (x, y, bw, bh) => `<rect x="${cx + x * k}" y="${cy + y * k}" width="${bw * k}" height="${bh * k}" rx="${8 * k}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S.colors.panel}"/><stop offset="1" stop-color="${S.colors.bg}"/></linearGradient><pattern id="p" width="${60 * k}" height="${60 * k}" patternUnits="userSpaceOnUse"><path d="M${60 * k} 0H0V${60 * k}" fill="none" stroke="${S.colors.line}" stroke-width="1" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><rect width="100%" height="100%" fill="url(#p)"/><g fill="${a}" opacity=".85">${bar(-110, -9, 220, 18)}${bar(-150, -60, 30, 120)}${bar(-185, -40, 28, 80)}${bar(120, -60, 30, 120)}${bar(157, -40, 28, 80)}</g></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+};
+const ph = (u, seed, w = 900, h = 650) => u || svgPh(w, h);
+function phFail(i) { if (i.dataset.f) return; i.dataset.f = 1; console.warn("Image failed to load, using placeholder:", i.src); i.src = svgPh(+i.dataset.w, +i.dataset.h) }
+const pic = (u, seed, alt = "", p = false) => { const w = p ? 700 : 900, h = p ? 900 : 650; return `<div class="pic"><img src="${ph(u, seed, w, h)}" alt="${alt}" data-w="${w}" data-h="${h}" decoding="async" onerror="phFail(this)"></div>` };
+const head = (c, wide) => `<div class="${wide ? "center" : "head"}"><div><span class="label">${c.label}</span><h2>${c.title}</h2></div>${c.text ? `<p class="lead"${wide ? ' style="max-width:600px"' : ""}>${c.text}</p>` : ""}</div>`;
+const arrow = "<i>&#8599;</i>", tel = C.phone.replace(/[^\d+]/g, "");
+const set = (id, html) => { const e = $(id); if (e) e.innerHTML = html };
+if (S.grayscaleImages) document.body.classList.add("gs");
+document.querySelectorAll("[data-brand]").forEach(e => e.textContent = B.short);
+
+/* nav */
+const main = [["disciplines", "Disciplines"], ["schedule", "Schedule"], ["membership", "Membership"], ["coaches", "Coaches"]].filter(([id]) => on(id));
+set("#links", main.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("") + `<a class="btn" href="#book">${S.nav.bookLabel} ${arrow}</a>`);
+const mob = [["disciplines", S.disciplines.label], ["method", S.method.label.replace(/^The /, "")], ["schedule", S.schedule.label], ["membership", S.membership.label], ["coaches", S.coaches.label], ["faq", S.faq.label], ["location", S.location.label]].filter(([id]) => on(id));
+set("#mlinks", mob.map(([id, t], i) => `<a href="#${id}" style="--i:${i}"><span>0${i + 1}</span>${t}</a>`).join(""));
+set("#mfoot", `<a class="btn" href="#book">${S.nav.bookLabel} ${arrow}</a><p>${C.phone}${C.email ? "<br>" + C.email : ""}</p>`);
+
+/* hero + ticker */
+const H = S.hero;
+set("#hero", `<div class="big" aria-hidden="true">${H.words.map(w => `<span>${w}</span>`).join("")}</div>
+ <div class="athlete">${pic(I.hero, "hero", "", true)}</div>
+ <div class="hero-bar"><div><span class="label">${H.eyebrow}</span><h1>${H.headline}</h1><p>${H.text}</p></div>
+ <div class="acts"><a class="btn" href="${H.cta1Href || "#book"}">${H.cta1} ${arrow}</a>${hrefOn(H.cta2Href || "#disciplines") ? `<a class="btn ghost" href="${H.cta2Href || "#disciplines"}">${H.cta2} ${arrow}</a>` : ""}</div></div>`);
+const names = (on("disciplines") ? S.disciplines.items.map(d => d[0]) : [B.short, B.city || B.short, B.short]), half = names.concat(names).map(n => `<span>${n}</span>`).join("");
+set("#track", half + half);
+
+/* disciplines */
+const D = S.disciplines;
+set("#s-disciplines", head(D) + `<div class="rows">${D.items.map((d, i) => `<article class="row rv"><span class="label n">0${i + 1}</span><h3>${d[0]}</h3><p>${d[1]}</p><div class="meta"><b>${d[2]}</b><b style="color:var(--muted)">${d[3]}</b></div>${pic(I.disciplines[i], "d" + i)}</article>`).join("")}</div>`);
+
+/* method */
+const M = S.method, cls = ["s-ink", "s-card", "s-acc"];
+set("#s-method", head(M) + `<div class="bento"><div class="photo rv">${pic(I.method, "method")}<div class="sticker"><h3>${M.stickerTitle}</h3><span class="label">${M.stickerLabel}</span></div></div>${M.steps.map((s, i) => `<div class="step ${cls[i % 3]} rv"><big>0${i + 1}</big><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join("")}</div>`);
+
+/* space */
+const P = S.space;
+set("#s-space", head(P) + `<div class="spaces">${P.items.map((s, i) => `<article class="rv">${pic(I.space[i], "s" + i)}<div class="t"><h3>${s[0]}</h3><em>${s[1]}</em></div><p>${s[2]}</p></article>`).join("")}</div>`);
+
+/* schedule */
+const W = S.schedule;
+set("#s-schedule", head(W) + `<div class="tabs" role="tablist" id="tabs"></div><div id="classes" role="tabpanel"></div>`);
+function show(day) {
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.textContent === day));
+  set("#classes", W.week[day].map((c, i) => `<div class="class" style="animation-delay:${i * .08}s"><time>${c[0]}</time><div><h3>${c[1]}</h3><small>${c[2]}</small></div><span class="tag">${c[3]}</span><small style="width:72px">${c[4]}</small></div>`).join(""));
+}
+Object.keys(W.week).forEach(d => { const b = document.createElement("button"); b.role = "tab"; b.textContent = d; b.onclick = () => show(d); $("#tabs").append(b) });
+show(Object.keys(W.week)[0]);
+
+/* membership */
+const MB = S.membership;
+set("#s-membership", head(MB, true) + `<div class="plans">${MB.plans.map(p => `<article class="plan rv${p.popular ? " hot" : ""}"><header><h3>${p.name}</h3>${p.popular ? `<span class="badge">${MB.badge}</span>` : ""}</header>
+ <div><span class="price">${p.price}</span> <span class="label">${p.per}</span><p style="margin-top:8px;${p.popular ? "" : "color:var(--ink-soft)"}">${p.blurb}</p></div>
+ <ul>${p.features.map(f => `<li>${f}</li>`).join("")}</ul><a class="btn dark" href="#book">${MB.choosePrefix} ${p.name} ${arrow}</a></article>`).join("")}</div><p class="note label">${MB.note}</p>${on("passes") ? `<div class="passes rv"><h3>${MB.passesTitle}</h3><div class="pass-grid">${MB.passes.map(p => `<a class="pass" href="#book"><span><h3>${p[0]}</h3><small style="color:var(--ink-soft)">${p[2]}</small></span><b>${p[1]}</b></a>`).join("")}</div></div>` : ""}`);
+
+/* coaches */
+const K = S.coaches;
+set("#s-coaches", head(K, true) + `<div class="coaches">${K.items.map((c, i) => `<article class="rv"><div class="pic" style="position:relative">${pic(I.coaches[i], "c" + i, c[0], true).replace('<div class="pic">', "").replace(/<\/div>$/, "")}<span class="tag">${c[2]}</span></div><h3>${c[0]}</h3><p class="label" style="margin-top:8px">${c[1]}</p></article>`).join("")}</div>`);
+
+/* results */
+const R = S.results, story = (r, i) => `<div class="story${i ? "" : " feat"} rv">${pic(I.results[i], "r" + i)}<div><div><div class="stat">${r.stat}</div><span class="label">${r.statLabel}</span></div><blockquote>${r.quote}</blockquote><footer><b>${r.name}</b><br><span class="label">${r.since}</span></footer></div></div>`;
+set("#s-results", head(R) + story(R.items[0], 0) + (R.items.length > 1 ? `<div class="pair">${R.items.slice(1).map((r, i) => story(r, i + 1)).join("")}</div>` : ""));
+
+/* first visit */
+const F = S.firstVisit;
+set("#s-first", head(F, true) + `<div class="steps">${F.steps.map((s, i) => `<div class="rv">${pic(I.firstVisit[i], "f" + i)}<div class="num label" style="color:var(--on-accent)">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div><div style="text-align:center"><a class="btn" href="#book" style="width:auto">${F.cta} ${arrow}</a></div>`);
+
+/* faq */
+const Q = S.faq;
+set("#s-faq", `<div style="display:grid;gap:24px;align-content:start"><span class="label">${Q.label}</span><h2>${Q.title}</h2><p class="lead">${Q.text}</p><div><a class="btn dark" href="#book" style="width:auto">${Q.cta} ${arrow}</a></div></div>
+ <div style="border-top:1px solid var(--line-light)">${Q.items.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("")}</div>`);
+
+/* book */
+const isWa = !!C.whatsapp, BK = S.book, maps = C.mapsUrl || ("https://maps.google.com/?q=" + encodeURIComponent(B.name + " " + C.addressLine1 + " " + C.addressLine2));
+set("#s-book", head(BK) + `<div class="book"><div class="card rv"><div><h3>${BK.sideTitle}</h3><p style="color:var(--muted)">${BK.sideText}</p></div>
+ <div class="chips"><a class="chip" href="tel:${tel}"><i>&#9990;</i>${C.phone}</a>${C.email ? `<a class="chip" href="mailto:${C.email}"><i>@</i>${C.email}</a>` : ""}${C.whatsapp ? `<a class="chip" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener"><i>&#9993;</i>${BK.whatsappLabel}</a>` : ""}${C.addressLine1 || C.mapsUrl ? `<a class="chip" href="${maps}" target="_blank" rel="noopener"><i>&#9679;</i>${C.addressLine1 || "Google Maps"}</a>` : ""}</div>
+ <div class="hours"><span class="label" style="color:var(--accent)">${BK.hoursLabel}</span><span>${C.hours.join(". ")}.</span></div></div>
+ <div class="card rv" style="padding:40px"><div><h3>${isWa ? (BK.formTitleWa || "Message us on WhatsApp") : BK.formTitle}</h3><p style="color:var(--muted)">${isWa ? (BK.formTextWa || BK.formText) : BK.formText}</p></div>
+ <form id="form" novalidate><label><span class="label">Name</span><input name="name" required placeholder="Your full name" autocomplete="name"></label>
+ ${C.whatsapp ? "" : `<label><span class="label">Email</span><input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>`}
+ <label><span class="label">Phone</span><input name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel"></label>
+ <label><span class="label">${BK.tryLabel}</span><select name="discipline">${BK.options.map(o => `<option>${o}</option>`).join("")}</select></label>
+ <label class="wide"><span class="label">${BK.timeLabel}</span><select name="time">${BK.times.map(o => `<option>${o}</option>`).join("")}</select></label><p class="consent wide">${isWa ? (BK.consentWa || BK.consent) : BK.consent}</p><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">${isWa ? (BK.submitWa || "Send message on WhatsApp") : BK.submit} ${arrow}</button><p id="sent" role="status"></p></form></div></div>`);
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, msg = $("#sent"), data = Object.fromEntries(new FormData(f));
+  if (data.website) return;
+  const wa = !!C.whatsapp;
+  if (!data.name.trim() || (!wa && !/\S+@\S+\.\S+/.test(data.email || ""))) { msg.textContent = wa ? (BK.invalidWa || "Please enter your name.") : BK.invalid; return }
+  if (wa) { /* WhatsApp mode: open a chat with the gym with the form details pre-filled */
+    const text = [`Hi ${B.name}, I'd like to book a visit.`, `Name: ${data.name}`, data.phone && `Phone: ${data.phone}`, `${BK.tryLabel}: ${data.discipline}`, `${BK.timeLabel}: ${data.time}`].filter(Boolean).join("\n");
+    msg.textContent = BK.openingWa || "Opening WhatsApp...";
+    location.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+    return;
+  }
+  if (!C.formEndpoint && !C.email) { location.href = `sms:${tel}?&body=${encodeURIComponent(BK.tryLabel + ": " + data.discipline + " | " + data.name)}`; return }
+  if (!C.formEndpoint) { location.href = `mailto:${C.email}?subject=${encodeURIComponent(BK.formTitle)}&body=${encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n${BK.tryLabel}: ${data.discipline}\nBest time: ${data.time}`)}`; return }
+  msg.textContent = BK.sending;
+  try { const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, site: B.slug || B.name, page: location.href }) }); if (!r.ok) throw 0; msg.textContent = BK.ok; f.reset() }
+  catch { msg.textContent = BK.fail }
+});
+
+/* proof bar */
+set("#s-proof", `<div class="proofs">${S.proof.items.map(p => `<div class="rv"><span class="pv${/^[+-]?\d+\D*$/.test(p[0]) ? " stat" : ""}">${p[0]}</span><span class="label">${p[1]}</span></div>`).join("")}</div>`);
+
+/* reviews */
+const RV = S.reviews, star = `<span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>`;
+set("#s-reviews", head(RV) + `<div class="rsum rv"><span class="stars" aria-hidden="true">${"&#9733;".repeat(Math.round(parseFloat(RV.rating) || 5))}${"&#9734;".repeat(5 - Math.round(parseFloat(RV.rating) || 5))}</span><b>${RV.rating}</b><span class="label">${RV.count} ${RV.source}</span>${RV.link ? `<a class="btn ghost" href="${RV.link}" target="_blank" rel="noopener">${RV.linkLabel} ${arrow}</a>` : ""}</div>
+ ${RV.items.length ? `<div class="revs">${RV.items.map(r => `<figure class="rev rv">${star}<blockquote>${r[0]}</blockquote><figcaption><b>${r[1]}</b><br><span class="label">${r[2]}</span></figcaption></figure>`).join("")}</div>` : ""}`);
+
+/* free session offer band */
+const O = S.offer;
+set("#s-offer", `<div style="flex:1 1 560px">${O.spots ? `<span class="spots">${O.spots}</span>` : ""}<span class="label">${O.label}</span><h2 style="margin-top:16px">${O.title}</h2><p>${O.text}</p><ul class="perks">${O.perks.map(p => `<li>${p}</li>`).join("")}</ul></div>
+ <div class="acts"><a class="btn dark" href="#book">${O.cta} ${arrow}</a><a class="btn ghost" href="tel:${tel}">${O.cta2} ${arrow}</a></div>`);
+
+/* location */
+const L = S.location;
+set("#s-location", head(L) + `<div class="loc"><div class="rv">${L.getting.map(g => `<div class="way"><span class="label" style="color:var(--accent)">${g[0]}</span><p style="color:var(--muted)">${g[1]}</p></div>`).join("")}<div class="way" style="border-bottom:1px solid var(--line)"><span class="label">${BK.hoursLabel}</span><p>${C.hours.join("<br>")}</p></div><a class="btn" href="${maps}" target="_blank" rel="noopener" style="width:auto;margin-top:28px">${L.directions} ${arrow}</a></div>
+ <div class="map rv"><iframe title="${B.name} map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(B.name + " " + C.addressLine1 + " " + C.addressLine2)}&output=embed"></iframe></div></div>`);
+
+/* mobile sticky bar: always visible on every section. Call + WhatsApp (falls back to Book when no WhatsApp number) */
+const waText = encodeURIComponent(`Hi ${B.name}, I'd like to know more about joining.`);
+set("#mbar", `<a class="btn ghost" href="tel:${tel}">${S.nav.callLabel}<i>&#9990;</i></a>` + (C.whatsapp
+  ? `<a class="btn" href="https://wa.me/${C.whatsapp}?text=${waText}" target="_blank" rel="noopener">${S.nav.whatsappLabel || "Message on WhatsApp"} ${arrow}</a>`
+  : `<a class="btn" href="#book">${S.nav.bookLabel} ${arrow}</a>`));
+
+/* footer */
+set("#footer", `<div class="foot"><div><a class="logo" href="#top">${B.short}</a><p style="color:var(--muted)">${B.footerBlurb}</p></div>
+ <nav class="cols" aria-label="Footer"><div><span class="label">Explore</span>${[["disciplines","Disciplines"],["method","Method"],["space","The Space"],["schedule","Schedule"],["membership","Membership"],["coaches","Coaches"],["results","Results"],["reviews","Reviews"],["location","Find us"],["faq","FAQ"]].filter(([i]) => on(i)).map(([i, t]) => `<a href="#${i}">${t}</a>`).join("")}</div>
+ <div><span class="label">Visit</span>${C.addressLine1 ? `<p>${C.addressLine1}</p>` : ""}${C.addressLine2 ? `<p>${C.addressLine2}</p>` : ""}${C.hours.map(h => `<p>${h}</p>`).join("")}</div>
+ <div><span class="label">Contact</span><a href="tel:${tel}">${C.phone}</a>${C.email ? `<a href="mailto:${C.email}">${C.email}</a>` : ""}<a href="#book">${BK.submit.replace("Book my", "Book a")}</a>${(C.socials || []).map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("")}</div></nav></div>
+ <div class="mark" aria-hidden="true">${B.short}</div>
+ <div class="legal"><span>&copy; ${B.year} ${B.name}. All rights reserved.</span>${C.privacy ? `<a href="${C.privacy}">Privacy policy</a>` : "<span></span>"}<span>${B.city || ""}</span></div>`);
+
+/* ===== section toggles: drop disabled sections once everything is rendered ===== */
+Object.keys(S.sections || {}).forEach(k => { if (!on(k)) { const el = document.getElementById(k === "firstVisit" ? "first-visit" : k); if (el && el.tagName === "SECTION") el.remove() } });
+if (!on("ticker")) $(".ticker").style.display = "none";
+if (!on("mobileBar")) $("#mbar").style.display = "none";
+document.documentElement.style.setProperty("--len", Math.max(4, B.short.length));
+
+/* ===== motion engine ===== */
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const root = document.documentElement, nav = $(".nav"), burger = $(".burger"), menu = $("#menu");
+let maxY = 0; const calcH = () => maxY = root.scrollHeight - innerHeight;
+new ResizeObserver(calcH).observe(document.body); addEventListener("resize", calcH); calcH();
+let cur = scrollY, target = scrollY, menuOpen = false;
+const smooth = fine && !calm;
+if (smooth) {
+  root.classList.add("js-smooth");
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || menuOpen || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); target = Math.max(0, Math.min(maxY, target + (e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY)));
+  }, { passive: false });
+  addEventListener("scroll", () => { if (Math.abs(scrollY - cur) > 3) cur = target = scrollY });
+}
+const goTo = y => smooth ? target = Math.max(0, Math.min(maxY, y)) : scrollTo({ top: y, behavior: calm ? "auto" : "smooth" });
+
+/* menu + anchor links */
+function setMenu(o) { menuOpen = o; document.body.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); menu.setAttribute("aria-hidden", !o); root.style.overflow = o ? "hidden" : "" }
+burger.onclick = () => setMenu(!menuOpen);
+addEventListener("keydown", e => e.key === "Escape" && menuOpen && setMenu(false));
+addEventListener("resize", () => innerWidth > 809 && menuOpen && setMenu(false));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute("href").slice(1), el = id ? document.getElementById(id) : null;
+  if (id && !el) return;
+  e.preventDefault();
+  const wasOpen = menuOpen; if (wasOpen) setMenu(false);
+  let y = 0;
+  const go = () => { y = !el || id === "top" ? 0 : el.getBoundingClientRect().top + scrollY; goTo(y) };
+  wasOpen ? setTimeout(go, 80) : go();
+  setTimeout(() => { if (Math.abs(scrollY - y) > 60 && !menuOpen && Math.abs(target - y) < 2) scrollTo(0, y) }, 1400);
+  try { history.replaceState(null, "", "#" + id) } catch (_) {}
+});
+const spy = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && document.querySelectorAll(".links a:not(.btn)").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + x.target.id))), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+/* reveals */
+const count = el => {
+  const m = el.dataset.v.match(/^([+-]?)(\d+)(.*)$/); if (!m) return;
+  const to = +m[2], t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / 1600); el.textContent = m[1] + Math.round(to * (1 - Math.pow(1 - k, 4))) + m[3]; if (k < 1) requestAnimationFrame(f) })(t0);
+};
+const io = new IntersectionObserver(es => es.forEach(x => {
+  if (!x.isIntersecting) return; const el = x.target; io.unobserve(el); el.classList.add("in");
+  if (el.classList.contains("stat")) count(el);
+  if (el.classList.contains("rv")) el.addEventListener("animationend", function h(e) { if (e.target === el) { el.classList.remove("rv", "in"); el.style.removeProperty("--d"); el.removeEventListener("animationend", h) } });
+  if (el.classList.contains("rv-img")) setTimeout(() => el.classList.remove("rv-img", "in"), 2400);
+}), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+const stag = el => el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * .09 + "s");
+document.querySelectorAll(".steps>div,details").forEach(el => el.classList.add("rv"));
+document.querySelectorAll(".rv").forEach(el => { stag(el); io.observe(el) });
+document.querySelectorAll(".pic").forEach(el => { if (el.closest(".athlete")) return; stag(el); el.classList.add("rv-img"); io.observe(el) });
+document.querySelectorAll("h2").forEach(h => {
+  const t = h.textContent.trim(); h.setAttribute("aria-label", t);
+  h.innerHTML = t.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${w}</span></span>`).join(" ");
+  h.classList.add("split"); io.observe(h);
+});
+const mark = $(".mark"); mark.innerHTML = chars.map((c, i) => `<span style="--i:${i}">${c}</span>`).join(""); io.observe(mark);
+document.querySelectorAll(".stat").forEach(s => { s.dataset.v = s.textContent; s.textContent = s.textContent.replace(/\d+/, "0"); io.observe(s) });
+
+/* faq accordion (animated height, one open at a time) */
+const faqs = [...document.querySelectorAll("details")];
+function shut(d) {
+  if (d.anim) d.anim.cancel();
+  const h1 = d.offsetHeight, h0 = d.querySelector("summary").offsetHeight;
+  d.classList.remove("is-open"); d.style.overflow = "hidden";
+  d.anim = d.animate({ height: [h1 + "px", h0 + "px"] }, { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
+  d.anim.onfinish = () => { d.open = false; d.style.overflow = ""; d.anim = null };
+}
+faqs.forEach(d => d.querySelector("summary").addEventListener("click", e => {
+  e.preventDefault(); const opening = !d.open;
+  if (d.anim) d.anim.cancel();
+  if (opening) {
+    faqs.forEach(o => { if (o !== d && o.open) shut(o) });
+    const h0 = d.offsetHeight; d.open = true; d.classList.add("is-open"); d.style.overflow = "hidden";
+    const h1 = d.offsetHeight;
+    d.anim = d.animate({ height: [h0 + "px", h1 + "px"] }, { duration: 550, easing: "cubic-bezier(.16,1,.3,1)" });
+    d.anim.onfinish = () => { d.style.overflow = ""; d.anim = null };
+  } else shut(d);
+}));
+
+/* pointer: hero parallax, card spotlight */
+let mx = 0, my = 0, tpx = 0, tpy = 0, px = 0, py = 0;
+addEventListener("pointermove", e => {
+  mx = e.clientX; my = e.clientY; tpx = mx / innerWidth * 2 - 1; tpy = my / innerHeight * 2 - 1;
+  const s = e.target.closest && e.target.closest(".plan,.step,.story");
+  if (s) { const r = s.getBoundingClientRect(); s.style.setProperty("--mx", e.clientX - r.left + "px"); s.style.setProperty("--my", e.clientY - r.top + "px") }
+});
+/* master loop: smooth scroll, progress bar, parallax, ticker that speeds up with scroll */
+const progress = document.createElement("div"); progress.className = "progress"; document.body.append(progress);
+const big = $(".big"), ath = $(".athlete"), track = $("#track");
+let tx = 0, trackHalf = 0, lastY = scrollY, vel = 0;
+const measure = () => trackHalf = track.scrollWidth / 2; addEventListener("load", measure); addEventListener("resize", measure); measure();
+(function loop() {
+  if (smooth) { const d = target - cur; if (Math.abs(d) > .1) { cur += d * .075; scrollTo(0, cur) } }
+  const y = scrollY, dy = y - lastY; lastY = y; vel += (dy - vel) * .1;
+  progress.style.transform = `scaleX(${y / Math.max(1, maxY)})`;
+  nav.classList.toggle("solid", y > 20);
+  px += (tpx - px) * .06; py += (tpy - py) * .06;
+  if (innerWidth < 810 || calm) { big.style.transform = ath.style.transform = "" }
+  else if (y < 1400) {
+    big.style.transform = `translate3d(${px * -22}px,${y * .3}px,0)`;
+    ath.style.transform = `translate3d(calc(-50% + ${px * 18}px),${y * -.1 + py * 10}px,0)`;
+  }
+  if (!calm && trackHalf) { tx -= .7 + Math.abs(vel) * .35; if (tx <= -trackHalf) tx += trackHalf; track.style.transform = `translate3d(${tx}px,0,0)` }
+  requestAnimationFrame(loop);
+})();
+
+/* a blocked or hanging image host never leaves a blank box */
+setTimeout(() => document.querySelectorAll(".pic img").forEach(i => { if (!i.complete || !i.naturalWidth) phFail(i) }), 8000);
+
+/* intro curtain */
+$(".intro").innerHTML = chars.map((c, i) => `<b style="--i:${i}">${c}</b>`).join("");
+setTimeout(() => document.body.classList.add("ready"), calm ? 0 : 1100);
+setTimeout(() => { const i = $(".intro"); if (i) i.remove() }, 2800);
+/* fit long names: scale the giant footer word and the intro letters to the screen, whatever font actually loaded */
+const fitName = () => {
+  const m = $(".mark"), i = $(".intro");
+  if (m) { m.style.whiteSpace = "nowrap"; m.style.fontSize = (innerWidth < 810 ? 160 : 396) + "px"; if (m.scrollWidth > m.clientWidth) m.style.fontSize = Math.floor(parseFloat(m.style.fontSize) * m.clientWidth / m.scrollWidth * .97) + "px" }
+  if (i) { const k = [...i.children], mx = innerWidth < 810 ? 160 : 240; i.style.whiteSpace = "nowrap"; k.forEach(e => e.style.fontSize = mx + "px");
+    const w = k.reduce((t, e) => t + e.offsetWidth, 0); if (w > innerWidth * .9) k.forEach(e => e.style.fontSize = Math.floor(mx * innerWidth * .9 / w) + "px") }
+};
+fitName(); addEventListener("resize", fitName); addEventListener("load", fitName); document.fonts && document.fonts.ready.then(fitName);
+</script>
+</body>
+</html>
